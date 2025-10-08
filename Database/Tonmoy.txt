@@ -1,0 +1,64 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.00 sec)
+
+mysql> CREATE DATABASE IIT14BATCH;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SHOW DATABASES
+    -> show databases;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'show databases' at line 2
+mysql> showdatabases;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'showdatabases' at line 1
+mysql> show databases'
+    '> show databases;
+    '> 
+    '> 
+    '> helo'
+    -> hello;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''
+show databases;
+
+
+helo'
+hello' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| iit14batch         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> USE IIT14BATCH
+Database changed
+mysql> USE IIT
+ERROR 1049 (42000): Unknown database 'iit'
+mysql> USE IIT14BATCH
+Database changed
+mysql> CREATE TABLE STUDENT(STUDENT_ID INT,STUDENT_NAME VARCHAR(30),SESSION VARCHAR(10), CGPA FLOAT(5,2) GENDER VARCHAR(7), MOBILEPHONE VARCHAR(15), EMAIL VARCHAR(100), DOB DATE);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GENDER VARCHAR(7), MOBILEPHONE VARCHAR(15), EMAIL VARCHAR(100), DOB DATE)' at line 1
+mysql>  CREATE TABLE STUDENT(STUDENT_ID INT,STUDENT_NAME VARCHAR(30),SESSION VARCHAR(10), CGPA FLOAT(5,2) GENDER VARCHAR(7), MOBILEPHONE VARCHAR(15), EMAIL VARCHAR(100), DOB DATE);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GENDER VARCHAR(7), MOBILEPHONE VARCHAR(15), EMAIL VARCHAR(100), DOB DATE)' at line 1
+mysql>  CREATE TABLE STUDENT(STUDENT_ID INT,STUDENT_NAME VARCHAR(30),SESSION VARCHAR(10), CGPA FLOAT(5,2), GENDER VARCHAR(7), MOBILEPHONE VARCHAR(15), EMAIL VARCHAR(100), DOB DATE);
+Query OK, 0 rows affected, 1 warning (0.03 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_iit14batch |
++----------------------+
+| student              |
++----------------------+
+1 row in set (0.00 sec)
+
