@@ -62,3 +62,128 @@ mysql> SHOW TABLES;
 +----------------------+
 1 row in set (0.00 sec)
 
+mysql> DESC STUDENT;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| STUDENT_ID   | int          | YES  |     | NULL    |       |
+| STUDENT_NAME | varchar(30)  | YES  |     | NULL    |       |
+| SESSION      | varchar(10)  | YES  |     | NULL    |       |
+| CGPA         | float(5,2)   | YES  |     | NULL    |       |
+| GENDER       | varchar(7)   | YES  |     | NULL    |       |
+| MOBILEPHONE  | varchar(15)  | YES  |     | NULL    |       |
+| EMAIL        | varchar(100) | YES  |     | NULL    |       |
+| DOB          | date         | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+8 rows in set (0.01 sec)
+
+mysql> CREATE TABLE CUST(CUST_ID INT NOT NULL, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM CUST
+    -> SELECT * FROM CUST;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELECT * FROM CUST' at line 2
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       1 | ASD       |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE CUST;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>  SELECT * FROM CUST;
+ERROR 1146 (42S02): Table 'iit14batch.cust' doesn't exist
+mysql>   CREATE TABLE CUST(CUST_ID INT UNIQUE, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.CUST_ID'
+mysql>  DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>   CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10), UNIQUE(CUST_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.CUST_ID'
+mysql>  DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE  CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10),CONSTRAINT uc_cust_id UNIQUE(CUST_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10),CONSTRAINT uc_cust_id UNIQU' at line 1
+mysql>  CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10),CONSTRAINT uc_cust_id UNIQUE(CUST_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.uc_cust_id'
+mysql>  DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10),CONSTRAINT uc_cust_id PRIMARY KEY(CUST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.PRIMARY'
+mysql>  DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE CUST(CUST_ID INT, CUST_NAME VARCHAR(10), PRIMARY KEY(CUST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.PRIMARY'
+mysql> DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE CUST(CUST_ID INT UNIQUE, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DROP TABLE CUST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE CUST(CUST_ID INT PRIMARY KEY, CUST_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.PRIMARY'
+mysql> SELECT * FROM TABLE;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLE' at line 1
+mysql> SELCET * FROM CUST;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELCET * FROM CUST' at line 1
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       1 | ASD       |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(1,'ASD');
+ERROR 1062 (23000): Duplicate entry '1' for key 'cust.PRIMARY'
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(,'ASD');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ','ASD')' at line 1
