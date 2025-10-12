@@ -1,0 +1,261 @@
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| iit14batch         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> USE IIT14BATCH
+Database changed
+mysql> SELECT * FROM CUST;
++---------+-----------+
+| CUST_ID | CUST_NAME |
++---------+-----------+
+|       1 | ASD       |
+|       2 | DFGG      |
+|       3 | ERTY      |
++---------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(2,'DFGG');
+ERROR 1062 (23000): Duplicate entry '2' for key 'cust.PRIMARY'
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(2,'ENTRY');
+ERROR 1062 (23000): Duplicate entry '2' for key 'cust.PRIMARY'
+mysql> INSERT INTO CUST(CUST_ID, CUST_NAME) VALUES(3,'ERTY');
+ERROR 1062 (23000): Duplicate entry '3' for key 'cust.PRIMARY'
+mysql>  CREATE TABLE TEST(TEST_ID INT , TEST_NAME VARCHAR(20) , TEST_CODE VARCHAR(5), PRIMARY KEY(TEST_ID, TEST_CODE));
+ERROR 1050 (42S01): Table 'test' already exists
+mysql> DESC TEST;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| TEST_ID   | int         | NO   | PRI | NULL    |       |
+| TEST_NAME | varchar(20) | YES  |     | NULL    |       |
+| TEST_CODE | varchar(5)  | NO   | PRI | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE USER_TYPE(USER_TYPE_ID INT PRIMARY KEY, USER_TYPE_ VARCHAR(20)); 
+ERROR 1050 (42S01): Table 'user_type' already exists
+mysql> DROP TABLE USER_TYPE;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE USER_TYPE(USER_TYPE_ID INT PRIMARY KEY, USER_TYPE_NAME VARCHAR(20)); 
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE_NAME) VALUES (1,'ABC');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE_NAME) VALUES (2,'DEF');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE_NAME) VALUES (3,'GHI');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE_NAME) VALUES (4,'JKL');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> CREATE TABLE USER(USER_ID INT PRIMARY KEY,USER_NAME VARCHAR(20), DOB DATE , USER_TYPE_ID INT , FOREIGN KEY(USER_TYPE_ID) REFERENCES USER_TYPE(USER_TYPE_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO USER (USER_ID,USER_NAME, DOB, USER_TYPE_ID) VALUES(102, 'RTY','2000-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`user`, CONSTRAINT `user_ibfk_1` FOREIGN KEY (`USER_TYPE_ID`) REFERENCES `user_type` (`USER_TYPE_ID`))
+mysql> INSERT INTO USER (USER_ID,USER_NAME,DOB,USER_TYPE_ID) VALUES(102, 'RTY','2000-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`user`, CONSTRAINT `user_ibfk_1` FOREIGN KEY (`USER_TYPE_ID`) REFERENCES `user_type` (`USER_TYPE_ID`))
+mysql> INSERT INTO USER (USER_ID,USER_NAME,DOB,USER_TYPE_ID) VALUES(101, 'RTY','2000-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`user`, CONSTRAINT `user_ibfk_1` FOREIGN KEY (`USER_TYPE_ID`) REFERENCES `user_type` (`USER_TYPE_ID`))
+mysql> INSERT INTO USER (USER_ID,USER_NAME,DOB,USER_TYPE_ID) VALUES(101, 'RTY','2000-01-01',2);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> CREATE TABLE USER_2(USER_ID INT PRIMARY KEY,USER_NAME VARCHAR(20), DOB DATE , USER_TYPE_ID INT ,CONSTRAINT fk_user_type_id FOREIGN KEY(USER_TYPE_ID) REFERENCES USER_TYPE(USER_TYPE_ID));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> CREATE TABLE MOVIE(MOVIE_ID INT PRIMARY KEY, MOVIE_NAME VARCHAR(30));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_iit14batch |
++----------------------+
+| cust                 |
+| movie                |
+| student              |
+| test                 |
+| user                 |
+| user_2               |
+| user_type            |
++----------------------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO MOVIE(MOVIE_ID, MOVIE_NAME) VALUES (1,'BATMAN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO MOVIE(MOVIE_ID, MOVIE_NAME) VALUES (2,'SUPERMAN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO MOVIE(MOVIE_ID, MOVIE_NAME) VALUES (3,'IRONMAN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> CREATE TABLE IMDB(IMDB_ID INT PRIMARY KEY,IMDB_NAME VARCHAR(20), DOB DATE , MOVIE_ID INT , FOREIGN KEY(MOVIE_ID) REFERENCES USER_TYPE(MOVIE_ID));
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'MOVIE_ID' for constraint 'imdb_ibfk_1' in the referenced table 'user_type'
+mysql> CREATE TABLE IMDB(IMDB_ID INT PRIMARY KEY,IMDB_NAME VARCHAR(20), DOB DATE , MOVIE_ID INT , FOREIGN KEY(MOVIE_ID) REFERENCES MOVIE(MOVIE_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO IMDB(IMDB_ID,IMDB_NAME, DOB, MOVIE_ID) VALUES(101, 'THE BATMAN','2000-01-01',1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO IMDB(IMDB_ID,IMDB_NAME, DOB, MOVIE_ID) VALUES(101, 'THE BATMAN','2000-01-01',5);
+ERROR 1062 (23000): Duplicate entry '101' for key 'imdb.PRIMARY'
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR(20), AGE SMALLINT , CHECK(AGE>=18));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME, AGE) VALUES(101,'TONMOY', 12);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME, AGE) VALUES(101,'TONMOY', 21);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> DROP TABLE TEST1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR(20) DEFAULT 'NEWBIE', AGE SMALLINT , CHECK(AGE>=18), TEST_DATE DEFAULT GETDATE());
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DEFAULT GETDATE())' at line 1
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR(20) DEFAULT 'NEWBIE', AGE SMALLINT , CHECK(AGE>=18), TEST_DATE DATETIME DEFAULT CURRENT_TIMESTAMP);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(101, 21);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM TEST1;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|     101 | NEWBIE    |   21 | 2025-10-12 12:13:30 |
++---------+-----------+------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM TEST1;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|     101 | NEWBIE    |   21 | 2025-10-12 12:13:30 |
++---------+-----------+------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(101, 19);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(101, 10);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> SELECT * FROM TEST1;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|     101 | NEWBIE    |   21 | 2025-10-12 12:13:30 |
+|     101 | NEWBIE    |   19 | 2025-10-12 12:13:59 |
++---------+-----------+------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_iit14batch |
++----------------------+
+| cust                 |
+| imdb                 |
+| movie                |
+| student              |
+| test                 |
+| test1                |
+| user                 |
+| user_2               |
+| user_type            |
++----------------------+
+9 rows in set (0.00 sec)
+
+mysql> CREATE TABLE TONMOY(TEST_ID INT, TEST_NAME VARCHAR(20) DEFAULT 'UNKNOWN', AGE SMALLINT , CHECK(AGE>=10), TEST_DATE DATETIME DEFAULT CURRENT_TIMESTAMP);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(200, 1);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(200, 20);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(100, 300);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, AGE) VALUES(101, 15);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> SELECT *FROM TEST1;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|     101 | NEWBIE    |   21 | 2025-10-12 12:13:30 |
+|     101 | NEWBIE    |   19 | 2025-10-12 12:13:59 |
+|     200 | NEWBIE    |   20 | 2025-10-12 12:18:50 |
+|     100 | NEWBIE    |  300 | 2025-10-12 12:18:58 |
++---------+-----------+------+---------------------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO TONMOY(TEST_ID, AGE) VALUES(1, 20);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO TONMOY(TEST_ID, AGE) VALUES(1, 25);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TONMOY(TEST_ID, AGE) VALUES(1, 30);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TONMOY(TEST_ID, AGE) VALUES(2, 40);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT *FROM TONMOY;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|       1 | UNKNOWN   |   20 | 2025-10-12 12:20:14 |
+|       1 | UNKNOWN   |   25 | 2025-10-12 12:20:19 |
+|       1 | UNKNOWN   |   30 | 2025-10-12 12:20:27 |
+|       2 | UNKNOWN   |   40 | 2025-10-12 12:20:40 |
++---------+-----------+------+---------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM MOVIE;
++----------+------------+
+| MOVIE_ID | MOVIE_NAME |
++----------+------------+
+|        1 | BATMAN     |
+|        2 | SUPERMAN   |
+|        3 | IRONMAN    |
++----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM IMDB;
++---------+------------+------------+----------+
+| IMDB_ID | IMDB_NAME  | DOB        | MOVIE_ID |
++---------+------------+------------+----------+
+|     101 | THE BATMAN | 2000-01-01 |        1 |
++---------+------------+------------+----------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO IMDB(IMDB_ID,IMDB_NAME, DOB, MOVIE_ID) VALUES(101, 'THE BATMAN','2000-01-01',5);
+ERROR 1062 (23000): Duplicate entry '101' for key 'imdb.PRIMARY'
+mysql> INSERT INTO IMDB(IMDB_ID,IMDB_NAME, DOB, MOVIE_ID) VALUES(101, 'THE ','2000-01-01',2);
+ERROR 1062 (23000): Duplicate entry '101' for key 'imdb.PRIMARY'
+mysql> INSERT INTO IMDB(IMDB_ID,IMDB_NAME, DOB, MOVIE_ID) VALUES(110, 'THE ','2000-01-01',2);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO IMDB(IMDB_ID,IMDB_NAME, DOB, MOVIE_ID) VALUES(112, 'THE ','2000-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`imdb`, CONSTRAINT `imdb_ibfk_1` FOREIGN KEY (`MOVIE_ID`) REFERENCES `movie` (`MOVIE_ID`))
+mysql> SELECT * FROM IMDB;
++---------+------------+------------+----------+
+| IMDB_ID | IMDB_NAME  | DOB        | MOVIE_ID |
++---------+------------+------------+----------+
+|     101 | THE BATMAN | 2000-01-01 |        1 |
+|     110 | THE        | 2000-01-01 |        2 |
++---------+------------+------------+----------+
+2 rows in set (0.00 sec)
+
