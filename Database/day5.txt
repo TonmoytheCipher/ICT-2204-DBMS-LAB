@@ -197,3 +197,204 @@ mysql> ALTER TABLE EMPLOYEE
 Query OK, 2 rows affected (0.06 sec)
 Records: 2  Duplicates: 0  Warnings: 0
 
+mysql> DESC EMPLOYEE;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| EMPLOYEE_ID   | int         | NO   | PRI | NULL    |       |
+| EMPLOYEE_NAME | varchar(30) | YES  |     | NULL    |       |
+| STUDENT_ID    | int         | YES  | MUL | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> ALTER TABLE EMPLOYEE ADD CONSTRAINT fk_studntid REFERENCES IITSTUDNT(STUDENT_ID);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'REFERENCES IITSTUDNT(STUDENT_ID)' at line 1
+mysql> UPDATE EMPLOYEE SET STUDENTID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1054 (42S22): Unknown column 'STUDENTID' in 'field list'
+mysql> SELCT * FROM EMPLOYEE;\
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELCT * FROM EMPLOYEE' at line 1
+mysql> SELECT * FROM EMPLOYEE;\
++-------------+---------------+------------+
+| EMPLOYEE_ID | EMPLOYEE_NAME | STUDENT_ID |
++-------------+---------------+------------+
+|         123 | DSD           |       NULL |
+|         234 | SDS           |       NULL |
++-------------+---------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE EMPLOYEE SET STUDENT_ID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`employee`, CONSTRAINT `fk_studentid` FOREIGN KEY (`STUDENT_ID`) REFERENCES `iitstudent` (`STUDENT_ID`))
+mysql> UPDATE EMPLOYEE SET STUDENT_ID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`employee`, CONSTRAINT `fk_studentid` FOREIGN KEY (`STUDENT_ID`) REFERENCES `iitstudent` (`STUDENT_ID`))
+mysql> DROP TABLE TEST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST (TEST_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> ALTER TABLE TEST ADD COLUMN TEST_ID INT , ADD CONSTRAINT pk_TESTID PRIMARY KEY;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> ALTER TABLE TEST 
+    -> ADD COLUMN TEST_ID INT,
+    -> ADD CONSTRAINT pk_TESTID PRIMARY KEY (TEST_ID);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM TEST;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM EMPLOYEE;
++-------------+---------------+------------+
+| EMPLOYEE_ID | EMPLOYEE_NAME | STUDENT_ID |
++-------------+---------------+------------+
+|         123 | DSD           |       NULL |
+|         234 | SDS           |       NULL |
++-------------+---------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE EMPLOYEE SET STUDENT_ID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`employee`, CONSTRAINT `fk_studentid` FOREIGN KEY (`STUDENT_ID`) REFERENCES `iitstudent` (`STUDENT_ID`))
+mysql> UPDATE EMPLOYEE SET STUDENT_ID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`employee`, CONSTRAINT `fk_studentid` FOREIGN KEY (`STUDENT_ID`) REFERENCES `iitstudent` (`STUDENT_ID`))
+mysql> ALTER TABLE EMPLOYEE DROP PRIMARY KEY;
+Query OK, 2 rows affected (0.06 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE EMPLOYEE SET STUDENT_ID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`employee`, CONSTRAINT `fk_studentid` FOREIGN KEY (`STUDENT_ID`) REFERENCES `iitstudent` (`STUDENT_ID`))
+mysql> UPDATE EMPLOYEE SET STUDENT_ID = 105 WHERE EMPLOYEE_ID = 123;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14batch`.`employee`, CONSTRAINT `fk_studentid` FOREIGN KEY (`STUDENT_ID`) REFERENCES `iitstudent` (`STUDENT_ID`))
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DROP TABLE TEST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST(TESTNAME VARCHAR(30)0;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '0' at line 1
+mysql> CREATE TABLE TEST(TESTNAME VARCHAR(30);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> DROP TABLE TEST;
+ERROR 1051 (42S02): Unknown table 'iit14batch.test'
+mysql> CREATE TABLE TEST(TESTNAME VARCHAR(30));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> ALTER TABLE TEST ADD COLUMN TESTID INT;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE TEST ADD CONSTRAINT pk_TESTID_testname PRIMARY KEY (TESTID, TESTNAME);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC TEST;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| TESTNAME | varchar(30) | NO   | PRI | NULL    |       |
+| TESTID   | int         | NO   | PRI | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_iit14batch |
++----------------------+
+| cust                 |
+| employee             |
+| hello                |
+| iitstudent           |
+| imdb                 |
+| movie                |
+| test                 |
+| test1                |
+| tonmoy               |
+| user                 |
+| user_2               |
+| user_type            |
++----------------------+
+12 rows in set (0.00 sec)
+
+mysql> SELECT * FROM EMPLOYEE;
++-------------+---------------+------------+
+| EMPLOYEE_ID | EMPLOYEE_NAME | STUDENT_ID |
++-------------+---------------+------------+
+|         123 | DSD           |       NULL |
+|         234 | SDS           |       NULL |
++-------------+---------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM IITSTUDNT;
+ERROR 1146 (42S02): Table 'iit14batch.iitstudnt' doesn't exist
+mysql> SELECT * FROM IITSTUDENT;
++------------+--------------+-------------+
+| STUDENT_ID | STUDENT_NAME | STUDENT_SEC |
++------------+--------------+-------------+
+|       1980 | TONMOY       | A           |
+|       1981 | ERER         | A           |
+|       1992 | ERER         | D           |
+|       2005 | MAHI         | A           |
++------------+--------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT EMPLOYEE_ID , EMPLOYEE_NAME , STUDENT_NAME FROM STUDENT , EMPLOYEE;
+ERROR 1146 (42S02): Table 'iit14batch.student' doesn't exist
+mysql> SELECT EMPLOYEE_ID , EMPLOYEE_NAME ,s.STUDENT_ID ,STUDENT_NAME FROM IITSTUDENT as s  , EMPLOYEE as e;
++-------------+---------------+------------+--------------+
+| EMPLOYEE_ID | EMPLOYEE_NAME | STUDENT_ID | STUDENT_NAME |
++-------------+---------------+------------+--------------+
+|         234 | SDS           |       1980 | TONMOY       |
+|         123 | DSD           |       1980 | TONMOY       |
+|         234 | SDS           |       1981 | ERER         |
+|         123 | DSD           |       1981 | ERER         |
+|         234 | SDS           |       1992 | ERER         |
+|         123 | DSD           |       1992 | ERER         |
+|         234 | SDS           |       2005 | MAHI         |
+|         123 | DSD           |       2005 | MAHI         |
++-------------+---------------+------------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT EMPLOYEE_ID , EMPLOYEE_NAME ,e.STUDENT_ID ,STUDENT_NAME FROM IITSTUDENT as s  , EMPLOYEE as e;
++-------------+---------------+------------+--------------+
+| EMPLOYEE_ID | EMPLOYEE_NAME | STUDENT_ID | STUDENT_NAME |
++-------------+---------------+------------+--------------+
+|         234 | SDS           |       NULL | TONMOY       |
+|         123 | DSD           |       NULL | TONMOY       |
+|         234 | SDS           |       NULL | ERER         |
+|         123 | DSD           |       NULL | ERER         |
+|         234 | SDS           |       NULL | ERER         |
+|         123 | DSD           |       NULL | ERER         |
+|         234 | SDS           |       NULL | MAHI         |
+|         123 | DSD           |       NULL | MAHI         |
++-------------+---------------+------------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> CREATE TABLE TEST1(TESTID INT , TESTNAME VARCHAR());
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '))' at line 1
+mysql> CREATE TABLE TEST1(TESTID INT , TESTNAME VARCHAR(20));
+ERROR 1050 (42S01): Table 'test1' already exists
+mysql> CREATE TABLE TEST1 (TESTID INT , TESTNAME VARCHAR(20));
+ERROR 1050 (42S01): Table 'test1' already exists
+mysql> DROP TABLE TEST1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST1 (TESTID INT , TESTNAME VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> SELECT * FROM TEST;
+Empty set (0.00 sec)
+
+mysql> INSERT INTO TEST VALUES (121, 'DSDS');
+ERROR 1366 (HY000): Incorrect integer value: 'DSDS' for column 'TESTID' at row 1
+mysql> DROP TABLE TEST;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST (TESTID INT , TESTNAME VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST VALUES (121, 'DSDS');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST VALUES (111, 'XXXX');
+Query OK, 1 row affected (0.00 sec)
+
